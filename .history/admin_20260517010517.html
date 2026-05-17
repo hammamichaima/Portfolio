@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Admin</title>
+    <link rel="stylesheet" href="css/admin-style.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen">
+        <div class="login-container">
+            <h2>🔐 Accès Admin</h2>
+            <form id="login-form">
+                <input type="password" id="admin-password" placeholder="Entrez le mot de passe admin" required>
+                <button type="submit">🚀 Connexion</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Panel (hidden by default) -->
+    <div id="admin-panel" style="display: none;">
+        <nav>
+            <div class="nav-container">
+                <h1>🎨 Portfolio Admin</h1>
+                <div>
+                    <a href="index.html" style="color: var(--accent); margin-right: 1rem; text-decoration: none; font-weight: 600;">← Voir le Portfolio</a>
+                    <button id="logout-btn">🚪 Déconnexion</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="admin-hero">
+            <div class="hero-copy">
+                <p class="hero-label">Espace Admin</p>
+                <h1>Gérez votre portfolio avec précision</h1>
+                <p>Création, modification et suppression de projets en temps réel. Tous les fichiers sont stockés localement, les données restent disponibles dans votre navigateur.</p>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <span>Projets</span>
+                    <strong id="admin-project-count">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Messages</span>
+                    <strong id="admin-message-count">0</strong>
+                </div>
+            </div>
+        </div>
+
+        <main>
+            <section>
+                <h2>🔍 Recherche et Filtres</h2>
+                <div class="search-filters">
+                    <input type="text" id="search-projects" placeholder="🔍 Rechercher un projet..." class="search-input">
+                    <select id="filter-category" class="filter-select">
+                        <option value="all">📁 Toutes les catégories</option>
+                        <option value="web">🌐 Développement Web</option>
+                        <option value="mobile">📱 Application Mobile</option>
+                        <option value="desktop">🖥️ Application Desktop</option>
+                        <option value="api">⚙️ API / Backend</option>
+                        <option value="design">🎨 Design / UI/UX</option>
+                        <option value="other">📁 Autre</option>
+                    </select>
+                </div>
+            </section>
+
+            <section>
+                <h2>🛠️ Gérer les Projets</h2>
+                <div class="admin-toolbar">
+                    <button id="add-project-btn">➕ Ajouter un Nouveau Projet</button>
+                    <button id="preview-btn" class="preview-btn">👁️ Prévisualiser le Portfolio</button>
+                    <button id="export-data-btn" class="export-btn">💾 Exporter les Données</button>
+                    <button id="export-pdf-btn" class="export-btn pdf-btn">📄 Exporter le PDF</button>
+                </div>
+                <div id="admin-projects-grid"></div>
+            </section>
+
+            <section>
+                <h2>📬 Messages de Contact</h2>
+                <div id="messages-list"></div>
+            </section>
+        </main>
+
+        <!-- Project Modal -->
+        <div id="project-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3 id="modal-title">➕ Ajouter un Projet</h3>
+                <form id="project-form">
+                    <input type="hidden" id="project-id">
+                    
+                    <div class="form-group">
+                        <label for="project-title">🎨 Titre du Projet *</label>
+                        <input type="text" id="project-title" placeholder="Ex: Application E-commerce React" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="project-description">📝 Description *</label>
+                        <textarea id="project-description" placeholder="Décrivez votre projet, les technologies utilisées, les défis relevés..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="project-category">📊 Catégorie</label>
+                        <select id="project-category">
+                            <option value="web">Développement Web</option>
+                            <option value="mobile">Application Mobile</option>
+                            <option value="desktop">Application Desktop</option>
+                            <option value="api">API / Backend</option>
+                            <option value="design">Design / UI/UX</option>
+                            <option value="other">Autre</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="project-technologies">⚙️ Technologies</label>
+                        <input type="text" id="project-technologies" placeholder="Ex: React, Node.js, MongoDB, AWS">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="project-link">🔗 Lien du Projet</label>
+                        <input type="url" id="project-link" placeholder="https://monprojet.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="project-github">🐙 GitHub</label>
+                        <input type="url" id="project-github" placeholder="https://github.com/username/repo">
+                    </div>
+                    
+                    <div class="form-group upload-section">
+                        <label for="project-image-url">🖼️ Lien de l'Image du Projet</label>
+                        <input type="url" id="project-image-url" placeholder="Ex: assets/images/project1.png">
+                        <p class="field-note">Entrez un lien relatif ou absolu vers l'image. Ne stockez pas le fichier dans le navigateur.</p>
+                        <div id="current-image"></div>
+                    </div>
+                    
+                    <div class="form-group upload-section">
+                        <label for="project-video-url">🎥 Lien de la Vidéo de Démo</label>
+                        <input type="url" id="project-video-url" placeholder="Ex: assets/videos/demo.mp4">
+                        <p class="field-note">Entrez un lien relatif ou absolu vers la vidéo.</p>
+                        <div id="current-video"></div>
+                    </div>
+                    
+                    <button type="submit">💾 Sauvegarder le Projet</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/database-simple.js"></script>
+    <script src="js/pdf-export.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

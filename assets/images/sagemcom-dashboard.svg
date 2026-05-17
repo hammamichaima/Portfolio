@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#7c3aed" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="#0f172a" rx="16"/>
+  <rect x="32" y="32" width="1120" height="120" rx="10" fill="url(#g)"/>
+  <g transform="translate(48,180)" fill="#e6eef9">
+    <rect x="0" y="0" width="300" height="160" rx="10" fill="#091027" opacity="0.18"/>
+    <rect x="340" y="0" width="820" height="160" rx="10" fill="#091027" opacity="0.12"/>
+
+    <rect x="0" y="200" width="540" height="120" rx="10" fill="#091027" opacity="0.12"/>
+    <rect x="580" y="200" width="560" height="120" rx="10" fill="#091027" opacity="0.12"/>
+  </g>
+  <text x="64" y="96" fill="#fff" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700">Sagemcom — Dashboard</text>
+  <text x="64" y="136" fill="#dbeafe" font-family="Inter, Arial, sans-serif" font-size="14">Suivi des livraisons · Statistiques en temps réel · Alertes</text>
+</svg>
