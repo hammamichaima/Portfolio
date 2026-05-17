@@ -79,7 +79,7 @@ window.addEventListener('DOMContentLoaded', () => {
 function initializeTheme() {
     const themeToggle = document.getElementById('theme-toggle');
     const body = document.body;
-    const savedTheme = localStorage.getItem('theme') || 'dark';
+    const savedTheme = localStorage.getItem('theme') || 'light';
     body.setAttribute('data-theme', savedTheme);
     themeToggle.textContent = savedTheme === 'dark' ? '🌙' : '☀️';
 
